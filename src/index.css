@@ -1,0 +1,412 @@
+/* ==========================================================================
+   THE MUSCLES STUDIO - DESIGN SYSTEM
+   Athletic Condensed Typography + Tactical Grid Background + Glassmorphism
+   ========================================================================== */
+
+:root {
+  /* Default Theme: Gold / Yellow (Matching User's Reference Screenshot) */
+  --primary: #f59e0b;
+  --primary-rgb: 245, 158, 11;
+  --primary-hover: #d97706;
+  --primary-glow: rgba(245, 158, 11, 0.35);
+  --accent: #fbbf24;
+  --ticker-bg: #f59e0b;
+  --ticker-text: #000000;
+
+  /* Typography */
+  --font-hero: 'Bebas Neue', 'Oswald', sans-serif;
+  --font-kicker: 'Oswald', 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-urdu: 'Noto Nastaliq Urdu', serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+  --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Gold Theme (Default & Locked) */
+[data-theme="gold"] {
+  --primary: #f59e0b;
+  --primary-rgb: 245, 158, 11;
+  --primary-hover: #d97706;
+  --primary-glow: rgba(245, 158, 11, 0.35);
+  --accent: #fbbf24;
+}
+
+/* --------------------------------------------------------------------------
+   DARK MODE (Default) - Matches User Reference Screenshot Grid & Contrast
+   -------------------------------------------------------------------------- */
+[data-mode="dark"] {
+  --bg-main: #08090b;
+  --bg-surface: #101216;
+  --bg-elevated: #15181e;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-active: rgba(var(--primary-rgb), 0.6);
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-kicker: #fbbf24;
+  --hero-title-dark: #ffffff;
+  --glass-card: rgba(16, 18, 22, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --nav-bg: rgba(7, 8, 10, 0.95);
+  --watermark-color: rgba(255, 255, 255, 0.02);
+  --grid-line-color: rgba(255, 255, 255, 0.035);
+  --hero-overlay: linear-gradient(180deg, rgba(8, 9, 11, 0.15) 0%, rgba(8, 9, 11, 0.45) 100%);
+  --back-to-top-bg: #1c2028;
+  --back-to-top-border: rgba(255, 255, 255, 0.15);
+  --back-to-top-color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   LIGHT MODE
+   -------------------------------------------------------------------------- */
+[data-mode="light"] {
+  --bg-main: #f8f9fa;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f1f3f5;
+  --border-subtle: rgba(0, 0, 0, 0.09);
+  --border-active: rgba(var(--primary-rgb), 0.65);
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --text-kicker: #d97706;
+  --hero-title-dark: #0f172a;
+  --glass-card: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --nav-bg: rgba(255, 255, 255, 0.95);
+  --watermark-color: rgba(0, 0, 0, 0.03);
+  --grid-line-color: rgba(0, 0, 0, 0.045);
+  --hero-overlay: linear-gradient(180deg, rgba(248, 249, 250, 0.15) 0%, rgba(248, 249, 250, 0.45) 100%);
+  --back-to-top-bg: #ffffff;
+  --back-to-top-border: rgba(0, 0, 0, 0.12);
+  --back-to-top-color: #0f172a;
+}
+
+/* --------------------------------------------------------------------------
+   GLOBAL STYLES & SMOOTH SCROLLING
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  overflow-x: hidden;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+[dir="rtl"] {
+  font-family: var(--font-urdu), var(--font-body);
+  text-align: right;
+}
+
+/* Tactical Athletic Grid Background (Matches Image 3) */
+.tactical-grid-bg {
+  background-color: var(--bg-main);
+  background-image: 
+    linear-gradient(to right, var(--grid-line-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-color) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.section-padding {
+  padding: 5rem 0;
+}
+
+@media (max-width: 640px) {
+  .section-padding {
+    padding: 3.5rem 0;
+  }
+}
+
+/* Typography */
+.font-hero {
+  font-family: var(--font-hero);
+  letter-spacing: 0.03em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.font-kicker {
+  font-family: var(--font-kicker);
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+}
+
+/* Refined Glassmorphism Card (Not overly maximalist) */
+.glass-panel {
+  background: var(--glass-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.glass-panel:hover {
+  border-color: var(--border-active);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  font-family: var(--font-kicker);
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all var(--transition);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #000000;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--primary-glow);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   INFINITE MARQUEE ROW (Matches Image 1 Exact Banner)
+   -------------------------------------------------------------------------- */
+.ticker-bar {
+  background-color: #f59e0b;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0.85rem 0;
+  font-family: var(--font-hero);
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  display: flex;
+  user-select: none;
+  border-top: 1px solid rgba(0,0,0,0.15);
+  border-bottom: 1px solid rgba(0,0,0,0.15);
+  transition: color var(--transition), background-color var(--transition);
+}
+
+/* Dark Mode: Golden Background, Black Text */
+[data-mode="dark"] .ticker-bar,
+[data-mode="dark"] .ticker-track,
+[data-mode="dark"] .ticker-track span {
+  background-color: #f59e0b;
+  color: #000000;
+}
+
+/* Light Mode: Golden Background, White Text */
+[data-mode="light"] .ticker-bar,
+[data-mode="light"] .ticker-track,
+[data-mode="light"] .ticker-track span {
+  background-color: #f59e0b;
+  color: #ffffff;
+}
+
+.ticker-track {
+  display: flex;
+  animation: marqueeInfinite 24s linear infinite;
+  gap: 1.5rem;
+}
+
+@keyframes marqueeInfinite {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+/* --------------------------------------------------------------------------
+   BACK TO TOP CIRCULAR BUTTON (Left Side)
+   -------------------------------------------------------------------------- */
+.back-to-top-circle {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--back-to-top-bg);
+  border: 1px solid var(--back-to-top-border);
+  color: var(--back-to-top-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 990;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  transition: all var(--transition);
+}
+
+.back-to-top-circle:hover {
+  background: var(--primary);
+  color: #000000;
+  transform: translateY(-3px);
+}
+
+/* --------------------------------------------------------------------------
+   STICKY NOTES (10 Clean Glassmorphic & Athletic Styles)
+   -------------------------------------------------------------------------- */
+.sticky-note {
+  position: absolute;
+  width: 260px;
+  min-height: 220px;
+  padding: 1.15rem;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  cursor: grab;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.sticky-note:active {
+  cursor: grabbing;
+  z-index: 30;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+}
+
+.note-pushpin {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+.note-washi-tape {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1deg);
+  width: 75px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(4px);
+  border-left: 2px dashed rgba(0,0,0,0.15);
+  border-right: 2px dashed rgba(0,0,0,0.15);
+}
+
+/* 10 Sticky Note Styles */
+.note-style-iron {
+  background: #181b20;
+  color: #f3f4f6;
+  border-left: 5px solid #eab308;
+  border-top: 1px solid #374151;
+  border-right: 1px solid #374151;
+  border-bottom: 2px solid #111827;
+}
+.note-style-iron .note-pushpin { background: #ef4444; }
+
+.note-style-girly {
+  background: rgba(255, 214, 224, 0.95);
+  color: #4a2838;
+  border: 1px solid #ffb3c6;
+  border-radius: 12px;
+}
+.note-style-girly .note-pushpin { background: #ff4d80; }
+
+.note-style-cyber {
+  background: rgba(10, 25, 47, 0.9);
+  color: #00f0ff;
+  border: 1px solid #00f0ff;
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.25);
+  font-family: monospace;
+}
+.note-style-cyber .note-pushpin { background: #00f0ff; }
+
+.note-style-minimal {
+  background: #ffffff;
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+}
+.note-style-minimal .note-pushpin { background: #64748b; }
+
+.note-style-grunge {
+  background: #ff3366;
+  color: #ffffff;
+  border: 2px solid #000;
+  box-shadow: 4px 4px 0px #000;
+}
+.note-style-grunge .note-pushpin { background: #ffea00; }
+
+.note-style-gold {
+  background: linear-gradient(145deg, #1c1917, #292524);
+  color: #fef08a;
+  border: 1px solid #ca8a04;
+}
+.note-style-gold .note-pushpin { background: #eab308; }
+
+.note-style-classic {
+  background: #fef08a;
+  color: #422006;
+}
+.note-style-classic .note-pushpin { background: #dc2626; }
+
+.note-style-mint {
+  background: #bbf7d0;
+  color: #14532d;
+}
+.note-style-mint .note-pushpin { background: #059669; }
+
+.note-style-brutalist {
+  background: #ffffff;
+  color: #000000;
+  border: 2px solid #000;
+  box-shadow: 4px 4px 0px #000;
+}
+.note-style-brutalist .note-pushpin { background: #000; }
+
+.note-style-glass {
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(16px);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.note-style-glass .note-pushpin { background: rgba(255, 255, 255, 0.85); }
